@@ -1,10 +1,10 @@
 [project]
-name = "backend"
+name = "moviebuff-backend"
 version = "0.1.0"
-description = "Add your description here"
+description = "backend service of the application MovieBuff Backend"
 readme = "README.md"
 authors = [
-    { name = "Rahul M U", email = "rmuwork51@gmail.com" }
+    { name = "Rahul M U", email = "rahulmu51@gmail.com" }
 ]
 requires-python = ">=3.11"
 dependencies = [
@@ -24,3 +24,7 @@ backend = "backend:main"
 [build-system]
 requires = ["uv_build>=0.12.10,<0.13.0"]
 build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "backend"
+module-root = "src"

@@ -11,3 +11,10 @@ class User(Base):
     email: Mapped[str] = mapped_column(String(124), unique=True, nullable=False)
     password: Mapped[str] = mapped_column(String(256), nullable=False)
     profile_image: Mapped[str | None] = mapped_column(String(200), nullable=True, default=None)
+
+    @property
+    def profile_pic_url(self):
+        if self.profile_image:
+            return "/media/profilePicture/" + self.profile_image
+
+        return "/media/profilePicture/default.jpg"

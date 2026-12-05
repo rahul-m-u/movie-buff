@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import Any
 
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -11,6 +12,10 @@ class Settings(BaseSettings):
         env_file=BASE_DIR / ".env",
         env_file_encoding="utf-8",
     )
+
+    cors_allowed_origins: list[str] = [
+        "http://localhost:3000",
+    ]
 
     database_url: str
     secret_key: SecretStr
