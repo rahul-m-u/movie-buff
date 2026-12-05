@@ -7,44 +7,30 @@ import {
     CardTitle,
 } from "@/components/ui/card"
 
-import Genres from "@/components/master-data/Genres/Genres"
+import Genres from "@/components/master-data/Genres/Genres";
+import Roles from "@/components/master-data/Roles/Roles";
 
 export default function MasterData() {
     return (
         <Card className="min-h-screen p-8">
 
-            <Tabs defaultValue="genres">
-                <TabsList>
+            <Tabs defaultValue="genres" className="w-auto">
+                <TabsList className="w-auto">
                     <TabsTrigger value="genres">Genres</TabsTrigger>
-                    <TabsTrigger value="analytics">Analytics</TabsTrigger>
-                    <TabsTrigger value="reports">Reports</TabsTrigger>
-                    <TabsTrigger value="settings">Settings</TabsTrigger>
+                    <TabsTrigger value="roles">Roles</TabsTrigger>
+                    <TabsTrigger value="profile">Profile</TabsTrigger>
+                    <TabsTrigger value="movies">Movies</TabsTrigger>
                 </TabsList>
                 <TabsContent value="genres">
-                    {/* <Card> */}
-                    {/* <CardContent className="text-sm text-muted-foreground"> */}
                     <Genres />
-                    {/* </CardContent> */}
-                    {/* </Card> */}
                 </TabsContent>
-                <TabsContent value="analytics">
+                <TabsContent value="roles">
+                    <Roles />
+                </TabsContent>
+                <TabsContent value="profile">
                     <Card>
                         <CardHeader>
-                            <CardTitle>Analytics</CardTitle>
-                            <CardDescription>
-                                Track performance and user engagement metrics. Monitor trends and
-                                identify growth opportunities.
-                            </CardDescription>
-                        </CardHeader>
-                        <CardContent className="text-sm text-muted-foreground">
-                            Page views are up 25% compared to last month.
-                        </CardContent>
-                    </Card>
-                </TabsContent>
-                <TabsContent value="reports">
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>Reports</CardTitle>
+                            <CardTitle>Profiles</CardTitle>
                             <CardDescription>
                                 Generate and download your detailed reports. Export data in
                                 multiple formats for analysis.
@@ -55,10 +41,10 @@ export default function MasterData() {
                         </CardContent>
                     </Card>
                 </TabsContent>
-                <TabsContent value="settings">
+                <TabsContent value="movies">
                     <Card>
                         <CardHeader>
-                            <CardTitle>Settings</CardTitle>
+                            <CardTitle>Movies</CardTitle>
                             <CardDescription>
                                 Manage your account preferences and options. Customize your
                                 experience to fit your needs.
