@@ -2,7 +2,7 @@
 
 import { createColumnHelper } from "@tanstack/react-table"
 
-import { type DataTableFeatures } from "@/components/tables/data-table-features"
+import { type DataTableFeatures } from "@/components/updated-ui/tables/data-table-features"
 
 // This type is used to define the shape of our data.
 // You can use a Zod schema here if you want.

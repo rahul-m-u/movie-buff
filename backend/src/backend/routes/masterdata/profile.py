@@ -1,10 +1,16 @@
 from typing import Annotated
-
-from fastapi import APIRouter, status, Depends, Query, HTTPException
+from uuid import UUID
+from fastapi import APIRouter, status, Depends
+from fastapi import Form, HTTPException, Query
 from sqlalchemy import select, func
 
 from sqlalchemy.ext.asyncio import AsyncSession
+from starlette.concurrency import run_in_threadpool
+from PIL import UnidentifiedImageError
 
+from backend.lib.picture import Picture
+from backend.lib.utils import generate_pk
+from backend.settings import settings
 from backend.database import get_db
 from backend.models import Profile, ProfileRole
 from backend.schemas import ProfileSchema, ProfileResponseSchema, PaginatedProfileResponseSchema
@@ -61,14 +67,35 @@ async def get_all_profile(
 )
 async def create_profile(
     db: dbSession,
-    profile: ProfileSchema,
+    profile: Annotated[ProfileSchema, Form()],
 ):
     payload = Profile(
+        id=generate_pk(),
         name=profile.name,
         bio=profile.bio,
         dob=profile.dob,
         address=profile.address,
     )
+
+    image_obj = Picture(profile.name, upload_to=settings.master_data_profile_path)
+
+    content = await profile.profile_picture.read()
+
+    if len(content) > settings.max_upload_size_bytes:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"File too large. Maximum size is {settings.max_upload_size_bytes // (1024 * 1024)}MB",
+        )
+
+    try:
+        new_filename = await run_in_threadpool(image_obj.process_image, content)
+    except UnidentifiedImageError as err:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid image file. Please upload a valid image (JPEG, PNG, GIF, WebP).",
+        ) from err
+
+    payload.profile_picture = new_filename
 
     db.add(payload)
     await db.commit()
@@ -84,7 +111,7 @@ async def create_profile(
 )
 async def get_profile(
     db: dbSession,
-    profile_id: int,
+    profile_id: UUID,
 ):
     query = await db.execute(
         select(Profile)
@@ -109,8 +136,8 @@ async def get_profile(
 )
 async def update_profile(
     db: dbSession,
-    profile_id: int,
-    profile: ProfileSchema,
+    profile_id: UUID,
+    profile: Annotated[ProfileSchema, Form()],
 ):
     obj = await db.execute(
         select(Profile)
@@ -133,6 +160,34 @@ async def update_profile(
     await db.commit()
     await db.refresh(profile_obj)
 
+    image_obj = Picture(profile.name, upload_to=settings.master_data_profile_path)
+
+    if profile.profile_picture:
+        old_filename: str | None = profile_obj.profile_picture
+        content = await profile.profile_picture.read()
+
+        if len(content) > settings.max_upload_size_bytes:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"File too large. Maximum size is {settings.max_upload_size_bytes // (1024 * 1024)}MB",
+            )
+
+        try:
+            new_filename = await run_in_threadpool(image_obj.process_image, content)
+        except UnidentifiedImageError as err:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Invalid image file. Please upload a valid image (JPEG, PNG, GIF, WebP).",
+            ) from err
+
+        profile_obj.profile_picture = new_filename
+
+        await db.commit()
+        await db.refresh(profile_obj)
+
+        if old_filename:
+            image_obj.delete_picture(old_filename)
+
     return profile_obj
 
 
@@ -142,7 +197,7 @@ async def update_profile(
 )
 async def delete_profile(
     db: dbSession,
-    profile_id: int,
+    profile_id: UUID,
 ):
     query = await db.execute(
         select(Profile)

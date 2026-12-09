@@ -30,7 +30,7 @@ class Genres(Base):
 
 class Profile(Base):
     __tablename__ = "profile"
-    id: Mapped[str] = mapped_column(UUID, primary_key=True, index=True)
+    id: Mapped[PyUUID] = mapped_column(UUID, primary_key=True, index=True)
     name: Mapped[str] = mapped_column(String(124), index=True)
     bio: Mapped[str] = mapped_column(Text, nullable=True)
     dob: Mapped[date | None] = mapped_column(Date, default=None, nullable=True)
@@ -49,8 +49,8 @@ class Profile(Base):
     @property
     def profile_picture_url(self):
         if self.profile_picture is None:
-            return "/static/profile/default.jpg"
-        return f"/media/movie/poster/{self.profile_picture}"
+            return "/static/image/default.jpg"
+        return f"/media/master_data/profile_image/{self.profile_picture}"
 
 
 class ProfileRole(Base):
@@ -87,8 +87,8 @@ class Movies(Base):
     @property
     def poster_url(self):
         if self.poster is None:
-            return "/static/movie/poster/default.jpg"
-        return f"/media/movie/poster/{self.poster}"
+            return "/static/image/movie_poster.png"
+        return f"/media/master_data/movie_poster/{self.poster}"
 
 
 class MovieRoles(Base):

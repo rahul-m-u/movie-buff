@@ -60,8 +60,6 @@ async def create_role(
     db: dbSession,
 ):
 
-    print("Reached Here ===>")
-
     role = Roles(
         name=roles.name,
     )

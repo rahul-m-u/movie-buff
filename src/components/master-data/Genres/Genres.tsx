@@ -28,7 +28,7 @@ import {
     AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 
-import { DataTable } from "@/components/tables/data-table";
+import { DataTable } from "@/components/updated-ui/tables/data-table";
 import { columns, Genre } from "./columns";
 import GenresForm from "./GenresForm";
 import CustomButton from "@/components/updated-ui/CustomButton";

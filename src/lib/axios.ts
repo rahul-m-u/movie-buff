@@ -12,7 +12,7 @@ AxiosInstance.interceptors.request.use(
 
         // If token is present, add it to request's Authorization Header
         if (token) {
-            if (config.headers) config.headers.token = `Bearer ${token}`;
+            if (config.headers) config.headers["Authorization"] = `Bearer ${token}`;
         }
 
         return config;
@@ -27,18 +27,10 @@ AxiosInstance.interceptors.request.use(
 AxiosInstance.interceptors.response.use(
     (response) => {
         // Can be modified response
-        console.log("Reached here 2")
         return response;
     },
     (error) => {
         // Handle response errors here
-        console.log("Reached here 3")
-        console.log("error : ", error.message)
-        console.log("error : ", error.name)
-        console.log("error : ", error.response)
-        console.log("error : ", error.status)
-        console.log("keys : ", Object.keys(error))
-
         return error.response;
     }
 );

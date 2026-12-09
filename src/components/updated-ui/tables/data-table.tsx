@@ -3,7 +3,7 @@
 
 import type { ReactNode, ChangeEvent } from "react";
 import { useCallback, useEffect, useState } from "react";
-import { type DataTableFeatures } from "@/components/tables/data-table-features"
+import { type DataTableFeatures } from "@/components/updated-ui/tables/data-table-features"
 
 import {
     useTable,
@@ -67,8 +67,6 @@ export function DataTable<TData extends RowData>({
     actions,
     refreshKey = 0,
 }: DataTableProps<TData>) {
-
-    console.log("columns : ", columns)
 
     const [data, setData] = useState<TData[]>([]);
     const [loading, setLoading] = useState(false);
@@ -218,8 +216,6 @@ export function DataTable<TData extends RowData>({
         manualPagination: true,
         rowCount: pagination.total,
     });
-
-    console.log("table.getHeaderGroups() : ", table.getHeaderGroups())
 
     return (
         <div className="space-y-4">

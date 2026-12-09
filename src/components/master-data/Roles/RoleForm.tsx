@@ -150,11 +150,11 @@ export default function RoleForm({ mode, initialData, formSubmit }: FormProps) {
                 )}
 
                 <div className="space-y-2">
-                    <label className="text-sm font-medium">Full Name</label>
+                    <label className="text-sm font-medium">Name</label>
                     <div className="relative">
                         <input
                             type="text"
-                            placeholder="Enter your name"
+                            placeholder="Enter the role name"
                             required
                             disabled={loading}
                             value={formData.name}

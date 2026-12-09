@@ -9,6 +9,7 @@ import {
 
 import Genres from "@/components/master-data/Genres/Genres";
 import Roles from "@/components/master-data/Roles/Roles";
+import Profiles from "@/components/master-data/Profile/Profiles";
 
 export default function MasterData() {
     return (
@@ -19,6 +20,7 @@ export default function MasterData() {
                     <TabsTrigger value="genres">Genres</TabsTrigger>
                     <TabsTrigger value="roles">Roles</TabsTrigger>
                     <TabsTrigger value="profile">Profile</TabsTrigger>
+                    <TabsTrigger value="profile-roles">Profile Roles</TabsTrigger>
                     <TabsTrigger value="movies">Movies</TabsTrigger>
                 </TabsList>
                 <TabsContent value="genres">
@@ -28,16 +30,19 @@ export default function MasterData() {
                     <Roles />
                 </TabsContent>
                 <TabsContent value="profile">
+                    <Profiles />
+                </TabsContent>
+                <TabsContent value="profile-roles">
                     <Card>
                         <CardHeader>
-                            <CardTitle>Profiles</CardTitle>
+                            <CardTitle>Movies</CardTitle>
                             <CardDescription>
-                                Generate and download your detailed reports. Export data in
-                                multiple formats for analysis.
+                                Manage your account preferences and options. Customize your
+                                experience to fit your needs.
                             </CardDescription>
                         </CardHeader>
                         <CardContent className="text-sm text-muted-foreground">
-                            You have 5 reports ready and available to export.
+                            Configure notifications, security, and themes.
                         </CardContent>
                     </Card>
                 </TabsContent>
