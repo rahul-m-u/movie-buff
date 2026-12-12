@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 
 from . import roles, genres, profile
+from . import movie
 
 router = APIRouter()
 
@@ -20,4 +21,10 @@ router.include_router(
     profile.router,
     prefix="/profile",
     tags=["Profile"]
+)
+
+router.include_router(
+    movie.router,
+    prefix="/movie",
+    tags=["Movie"]
 )

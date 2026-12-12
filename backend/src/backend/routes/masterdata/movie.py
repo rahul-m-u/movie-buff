@@ -521,7 +521,7 @@ async def get_movie_genre_by_movie(
     response_model=MoviesGenreResponseSchema,
     status_code=status.HTTP_201_CREATED,
 )
-async def create_profile_role(
+async def create_movie_genre(
     db: dbSession,
     movie_id: UUID,
     movie_genre: MoviesGenreSchema,
@@ -580,7 +580,7 @@ async def get_movie_genre(
     response_model=MoviesGenreResponseSchema,
     status_code=status.HTTP_200_OK
 )
-async def update_profile_role(
+async def update_movie_genre(
     db: dbSession,
     movie_genre_id: int,
     movie_genre: MoviesGenreSchema,
@@ -611,7 +611,7 @@ async def update_profile_role(
     "/movie-genre/{movie_genre_id}",
     status_code=status.HTTP_204_NO_CONTENT,
 )
-async def delete_profile_role(
+async def delete_movie_genre(
     db: dbSession,
     movie_genre_id: int,
 ):
