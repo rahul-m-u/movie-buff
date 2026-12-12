@@ -1,7 +1,9 @@
-from uuid import UUID
 from datetime import date, datetime
+from uuid import UUID
+
 from fastapi import UploadFile
 from pydantic import BaseModel, Field, ConfigDict
+
 from .utils import PaginatedResponse
 
 
@@ -65,7 +67,7 @@ class ProfileRoleSchema(BaseModel):
 
 class ProfileRoleResponseSchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
-    id: UUID
+    id: int
     role_id: int
     role: RolesSchema
 
@@ -81,6 +83,7 @@ class MoviesSchema(BaseModel):
     name: str = Field(min_length=1, max_length=100)
     synopsis: str = Field(min_length=1)
     release_date: date
+    poster: UploadFile
 
 
 class MoviesResponseSchema(BaseModel):
