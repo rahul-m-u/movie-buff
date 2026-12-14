@@ -31,6 +31,9 @@ export const columns = columnHelper.columns([
     columnHelper.accessor("id", {
         header: "ID",
     }),
+    columnHelper.accessor("name", {
+        header: "Name",
+    }),
     columnHelper.accessor("bio", {
         header: "Bio",
         cell: ({ row }) => {

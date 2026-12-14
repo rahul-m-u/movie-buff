@@ -61,7 +61,6 @@ class PaginatedProfileResponseSchema(PaginatedResponse):
 
 
 class ProfileRoleSchema(BaseModel):
-    profile_id: int
     role_id: int
 
 
@@ -69,10 +68,10 @@ class ProfileRoleResponseSchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int
     role_id: int
-    role: RolesSchema
+    role: RolesResponseSchema
 
-    profile_id: int
-    profile: ProfileSchema
+    profile_id: UUID
+    profile: ProfileResponseSchema
 
 
 class PaginatedProfileRoleResponseSchema(PaginatedResponse):

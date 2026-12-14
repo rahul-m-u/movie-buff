@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 import {
     Card,
@@ -88,6 +89,13 @@ export default function Profiles() {
         refreshTable();
     };
 
+    const router = useRouter()
+
+    const handleRoute = (item: Profile) => {
+        router.push(`/admin/master-data/profile/${item.id}/profile-role`)
+        router.refresh();
+    }
+
     // Delete Profile
     const confirmDelete = async () => {
         if (!selectedItem) return;
@@ -141,6 +149,13 @@ export default function Profiles() {
                         refreshKey={refreshKey}
                         actions={(item: Profile) => (
                             <div className="flex justify-end gap-2">
+
+                                <CustomButton
+                                    variant="outline"
+                                    onClick={() => handleRoute(item)}
+                                >
+                                    Role
+                                </CustomButton>
 
                                 <CustomButton
                                     mode="edit"
