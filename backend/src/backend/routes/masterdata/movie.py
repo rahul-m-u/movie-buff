@@ -3,7 +3,7 @@ from uuid import UUID
 from fastapi import APIRouter, status, Depends
 from fastapi import Form, HTTPException, Query
 from sqlalchemy import select, func
-
+from sqlalchemy.orm import selectinload
 from sqlalchemy.ext.asyncio import AsyncSession
 from starlette.concurrency import run_in_threadpool
 from PIL import UnidentifiedImageError
@@ -278,6 +278,11 @@ async def get_movie_role_by_movie(
 
     query = await db.execute(
         select(MovieRoles)
+        .options(
+            selectinload(MovieRoles.movie),
+            selectinload(MovieRoles.role),
+            selectinload(MovieRoles.profile),
+        )
         .where(MovieRoles.movie_id == movie_id)
         .order_by(MovieRoles.id.desc())
         .offset(skip)
@@ -344,6 +349,7 @@ async def create_movie_role(
         )
 
     payload = MovieRoles(
+        id=generate_pk(),
         movie_id=movie_id,
         profile_id=movie_role.profile_id,
         role_id=movie_role.role_id
@@ -351,7 +357,7 @@ async def create_movie_role(
 
     db.add(payload)
     await db.commit()
-    await db.refresh(payload)
+    await db.refresh(payload, attribute_names=["movie", "role", "profile"])
 
     return payload
 
@@ -363,7 +369,7 @@ async def create_movie_role(
 )
 async def get_movie_role(
     db: dbSession,
-    movie_role_id: int,
+    movie_role_id: UUID,
 ):
     query = await db.execute(
         select(MovieRoles)
@@ -382,15 +388,28 @@ async def get_movie_role(
 
 
 @router.put(
-    "/movie-role/{movie_role_id}",
+    "/{movie_id}/movie-role/{movie_role_id}",
     response_model=MovieRolesResponseSchema,
     status_code=status.HTTP_200_OK
 )
 async def update_movie_role(
     db: dbSession,
-    movie_role_id: int,
+    movie_id: UUID,
+    movie_role_id: UUID,
     movie_role: MovieRolesSchema,
 ):
+    movie_query = await db.execute(
+        select(Movies)
+        .where(Movies.id == movie_id)
+    )
+    movie_obj = movie_query.scalars().first()
+
+    if not movie_obj:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Movie not found",
+        )
+
     obj = await db.execute(
         select(MovieRoles)
         .where(MovieRoles.id == movie_role_id)
@@ -404,24 +423,36 @@ async def update_movie_role(
             detail="Profile Role not found",
         )
 
-    movie_role_obj.movie_id = movie_role.movie_id
     movie_role_obj.profile_id = movie_role.profile_id
     movie_role_obj.role_id = movie_role.role_id
 
     await db.commit()
-    await db.refresh(movie_role)
+    await db.refresh(movie_role_obj, attribute_names=["movie", "role", "profile"])
 
-    return movie_role
+    return movie_role_obj
 
 
 @router.delete(
-    "/movie-role/{movie_role_id}",
+    "/{movie_id}/movie-role/{movie_role_id}",
     status_code=status.HTTP_204_NO_CONTENT,
 )
 async def delete_movie_role(
     db: dbSession,
-    movie_role_id: int,
+    movie_id: UUID,
+    movie_role_id: UUID,
 ):
+    movie_query = await db.execute(
+        select(Movies)
+        .where(Movies.id == movie_id)
+    )
+    movie_obj = movie_query.scalars().first()
+
+    if not movie_obj:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Movie not found",
+        )
+
     query = await db.execute(
         select(MovieRoles)
         .where(MovieRoles.id == movie_role_id)
@@ -498,6 +529,10 @@ async def get_movie_genre_by_movie(
     query = await db.execute(
         select(MovieGenres)
         .where(MovieGenres.movie_id == movie_id)
+        .options(
+            selectinload(MovieGenres.movie),
+            selectinload(MovieGenres.genre),
+        )
         .order_by(MovieGenres.id.desc())
         .offset(skip)
         .limit(limit)
@@ -526,6 +561,18 @@ async def create_movie_genre(
     movie_id: UUID,
     movie_genre: MoviesGenreSchema,
 ):
+    movie_query = await db.execute(
+        select(Movies)
+        .where(Movies.id == movie_id)
+    )
+    movie_obj = movie_query.scalars().first()
+
+    if not movie_obj:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Movie not found",
+        )
+
     genre_query = await db.execute(
         select(Genres)
         .where(Genres.id == movie_genre.genre_id)
@@ -540,12 +587,12 @@ async def create_movie_genre(
 
     payload = MovieGenres(
         movie_id=movie_id,
-        role_id=movie_genre.genre_id
+        genre_id=movie_genre.genre_id
     )
 
     db.add(payload)
     await db.commit()
-    await db.refresh(payload)
+    await db.refresh(payload, attribute_names=["movie", "genre"])
 
     return payload
 
@@ -576,15 +623,28 @@ async def get_movie_genre(
 
 
 @router.put(
-    "/movie-genre/{movie_genre_id}",
+    "/{movie_id}/movie-genre/{movie_genre_id}",
     response_model=MoviesGenreResponseSchema,
     status_code=status.HTTP_200_OK
 )
 async def update_movie_genre(
     db: dbSession,
+    movie_id: UUID,
     movie_genre_id: int,
     movie_genre: MoviesGenreSchema,
 ):
+    movie_query = await db.execute(
+        select(Movies)
+        .where(Movies.id == movie_id)
+    )
+    movie_obj = movie_query.scalars().first()
+
+    if not movie_obj:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Movie not found",
+        )
+
     obj = await db.execute(
         select(MovieGenres)
         .where(MovieGenres.id == movie_genre_id)
@@ -598,23 +658,35 @@ async def update_movie_genre(
             detail="Profile Role not found",
         )
 
-    movie_genre_obj.movie_id = movie_genre.movie_id
     movie_genre_obj.genre_id = movie_genre.genre_id
 
     await db.commit()
-    await db.refresh(movie_genre_obj)
+    await db.refresh(movie_genre_obj, attribute_names=["movie", "genre"])
 
     return movie_genre_obj
 
 
 @router.delete(
-    "/movie-genre/{movie_genre_id}",
+    "/{movie_id}/movie-genre/{movie_genre_id}",
     status_code=status.HTTP_204_NO_CONTENT,
 )
 async def delete_movie_genre(
     db: dbSession,
+    movie_id: UUID,
     movie_genre_id: int,
 ):
+    movie_query = await db.execute(
+        select(Movies)
+        .where(Movies.id == movie_id)
+    )
+    movie_obj = movie_query.scalars().first()
+
+    if not movie_obj:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Movie not found",
+        )
+
     query = await db.execute(
         select(MovieGenres)
         .where(MovieGenres.id == movie_genre_id)

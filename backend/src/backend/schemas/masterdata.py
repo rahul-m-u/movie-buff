@@ -100,15 +100,16 @@ class PaginatedMoviesResponseSchema(PaginatedResponse):
 
 
 class MoviesGenreSchema(BaseModel):
-    movie_id: int
     genre_id: int
 
 
 class MoviesGenreResponseSchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
-    movie_id: int
-    movie: MoviesSchema
+    id: int
+
+    movie_id: UUID
+    movie: MoviesResponseSchema
 
     genre_id: int
     genre: GenreResponseSchema
@@ -119,22 +120,21 @@ class PaginatedMoviesGenreResponseSchema(PaginatedResponse):
 
 
 class MovieRolesSchema(BaseModel):
-    movie_id: int
     role_id: int
-    profile_id: int
+    profile_id: UUID
 
 
 class MovieRolesResponseSchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: UUID
-    movie_id: int
+    movie_id: UUID
     movie: MoviesResponseSchema
 
     role_id: int
     role: RolesResponseSchema
 
-    profile_id: int
+    profile_id: UUID
     profile: ProfileResponseSchema
 
 
