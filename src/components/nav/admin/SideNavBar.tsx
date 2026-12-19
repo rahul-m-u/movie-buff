@@ -23,10 +23,10 @@ const menuGroups = [
         title: "MAIN MENU",
         items: [
             { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
-            { label: "Movies", href: "/admin/movies", icon: Clapperboard },
-            { label: "TV Shows", href: "/admin/tv-shows", icon: Tv },
             { label: "Master Data", href: "/admin/master-data", icon: FileDatabase },
             { label: "People", href: "/admin/people", icon: Users },
+            { label: "Movies", href: "/admin/movies", icon: Clapperboard },
+            { label: "TV Shows", href: "/admin/tv-shows", icon: Tv },
         ],
     },
     {

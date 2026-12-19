@@ -92,7 +92,7 @@ export default function Profiles() {
     const router = useRouter()
 
     const handleRoute = (item: Profile) => {
-        router.push(`/admin/master-data/profile/${item.id}/profile-role`)
+        router.push(`/admin/people/${item.id}/role`)
         router.refresh();
     }
 
@@ -129,7 +129,7 @@ export default function Profiles() {
                 <CardHeader>
                     <CardTitle>
                         <div className="flex items-center justify-between">
-                            <span>Profiles</span>
+                            <span></span>
 
                             <CustomButton
                                 mode="add"
@@ -228,7 +228,7 @@ export default function Profiles() {
                 <AlertDialogContent>
                     <AlertDialogHeader>
                         <AlertDialogTitle>
-                            Delete Profile?
+                            Delete People?
                         </AlertDialogTitle>
 
                         <AlertDialogDescription>

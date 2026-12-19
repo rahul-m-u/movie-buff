@@ -125,7 +125,7 @@ export default function ProfileRoles() {
                                 mode="add"
                                 onClick={handleAdd}
                             >
-                                Add Profile Role
+                                Add Role
                             </CustomButton>
                         </div>
                     </CardTitle>
@@ -166,7 +166,7 @@ export default function ProfileRoles() {
                 <DialogContent className="sm:max-w-md">
                     <DialogHeader>
                         <DialogTitle>
-                            {formMode === "add" ? "Add Profile" : "Edit Profile"}
+                            {formMode === "add" ? "Add Role" : "Edit Role"}
                         </DialogTitle>
                     </DialogHeader>
 

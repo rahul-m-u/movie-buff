@@ -92,7 +92,7 @@ export default function Movies() {
     const router = useRouter()
 
     const handleRoute = (item: Movie) => {
-        router.push(`/admin/master-data/movie/${item.id}/detail`)
+        router.push(`/admin/movies/${item.id}/detail`)
         router.refresh();
     }
 

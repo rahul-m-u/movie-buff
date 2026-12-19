@@ -9,8 +9,6 @@ import {
 
 import Genres from "@/components/master-data/Genres/Genres";
 import Roles from "@/components/master-data/Roles/Roles";
-import Profiles from "@/components/master-data/Profile/Profiles";
-import Movies from "@/components/master-data/Movies/Movies";
 
 export default function MasterData() {
     return (
@@ -28,12 +26,6 @@ export default function MasterData() {
                 </TabsContent>
                 <TabsContent value="roles">
                     <Roles />
-                </TabsContent>
-                <TabsContent value="profile">
-                    <Profiles />
-                </TabsContent>
-                <TabsContent value="movies">
-                    <Movies />
                 </TabsContent>
             </Tabs>
 
