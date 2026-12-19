@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { usePathname } from "next/navigation";
 import {
     LayoutDashboard,
@@ -43,7 +44,7 @@ const menuGroups = [
             { label: "Settings", href: "/admin/settings", icon: Settings },
             {
                 label: "Roles & Permissions",
-                href: "/admin/roles",
+                href: "/admin/permissions",
                 icon: ShieldCheck,
             },
         ],
@@ -52,6 +53,13 @@ const menuGroups = [
 
 export default function AdminSidebar() {
     const pathname = usePathname();
+
+    const router = useRouter()
+
+    const handleClick = () => {
+        router.push(`/home`)
+        router.refresh();
+    }
 
     return (
         <aside className="flex h-screen w-64 shrink-0 flex-col border-r border-white/10 bg-[#09090b] text-white">
@@ -129,8 +137,9 @@ export default function AdminSidebar() {
 
                     <button
                         type="button"
-                        title="Logout"
+                        title="Back to Home"
                         className="text-zinc-500 transition hover:text-red-400"
+                        onClick={() => handleClick()}
                     >
                         <LogOut size={18} />
                     </button>
