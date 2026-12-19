@@ -10,6 +10,8 @@ import {
     TooltipTrigger,
 } from "@/components/ui/tooltip"
 
+import { Language } from "../Language/LanguageColumns";
+
 
 // This type is used to define the shape of our data.
 // You can use a Zod schema here if you want.
@@ -20,6 +22,8 @@ export type Movie = {
     release_date: Date;
     poster: string;
     poster_url: string;
+    language_id: string;
+    language: Language
 }
 
 // Use `accessor` for data columns and `display` for columns without one.
@@ -46,6 +50,16 @@ export const columns = columnHelper.columns([
                         <p>{synopsis}</p>
                     </TooltipContent>
                 </Tooltip>
+            )
+        }
+    }),
+    columnHelper.accessor("language", {
+        header: "Language",
+        cell: ({ row }) => {
+            const language: Language = row.getValue("language")
+
+            return (
+                <div>{language?.name}</div>
             )
         }
     }),

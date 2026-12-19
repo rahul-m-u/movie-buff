@@ -44,6 +44,7 @@ async def get_all_movies(
 
     query = await db.execute(
         select(Movies)
+        .options(selectinload(Movies.language))
         .order_by(Movies.id.desc())
         .offset(skip)
         .limit(limit)
@@ -76,6 +77,7 @@ async def create_movie(
         name=movie.name,
         synopsis=movie.synopsis,
         release_date=movie.release_date,
+        language_id=movie.language_id
     )
 
     image_obj = Picture(movie.name, upload_to=settings.master_data_movie_poster_path)
@@ -100,7 +102,7 @@ async def create_movie(
 
     db.add(payload)
     await db.commit()
-    await db.refresh(payload)
+    await db.refresh(payload, attribute_names=["language"])
 
     return payload
 
@@ -116,6 +118,9 @@ async def get_movie(
 ):
     query = await db.execute(
         select(Movies)
+        .options(
+            selectinload(Movies.language)
+        )
         .where(Movies.id == movie_id)
     )
 
@@ -156,9 +161,10 @@ async def update_movie(
     movie_obj.name = movie.name
     movie_obj.synopsis = movie.synopsis
     movie_obj.release_date = movie.release_date
+    movie_obj.language_id = movie.language_id
 
     await db.commit()
-    await db.refresh(movie_obj)
+    await db.refresh(movie_obj, attribute_names=["language"])
 
     image_obj = Picture(movie.name, upload_to=settings.master_data_movie_poster_path)
 

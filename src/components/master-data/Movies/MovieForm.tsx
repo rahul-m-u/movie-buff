@@ -12,6 +12,7 @@ import { CustomInput } from "@/components/updated-ui/CustomInput";
 import { CustomTextarea } from "@/components/updated-ui/CustomTextarea";
 import { CustomDatePicker } from "@/components/updated-ui/CustomDatePicker";
 import { CustomFileUpload } from "@/components/updated-ui/CustomFileUpload";
+import { CustomSelect } from "@/components/updated-ui/CustomSelect";
 
 type FormSuccessType = {
     mode: "add" | "edit",
@@ -34,6 +35,7 @@ export default function MovieForm({ mode, initialData, formSubmit }: FormProps) 
         release_date: initialData?.release_date ?? "",
         poster: null as File | null,
         poster_url: initialData?.poster_url ?? "",
+        language_id: initialData?.language_id ?? ""
     })
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
@@ -59,6 +61,7 @@ export default function MovieForm({ mode, initialData, formSubmit }: FormProps) 
 
         FORMDATA.append("name", formData.name);
         FORMDATA.append("synopsis", formData.synopsis);
+        FORMDATA.append("language_id", formData.language_id);
 
         // Convert Date to YYYY-MM-DD
         FORMDATA.append(
@@ -192,11 +195,16 @@ export default function MovieForm({ mode, initialData, formSubmit }: FormProps) 
                 </div>
 
                 <div className="space-y-2">
-                    <CustomTextarea
-                        label="Synopsis"
-                        placeholder="Enter Synopsis"
-                        value={formData.synopsis}
-                        onChange={(e) => setFormData({ ...formData, synopsis: e.target.value })}
+                    <CustomSelect
+                        label="Language"
+                        url="/master-data/languages"
+                        placeholder="Select Language"
+                        defaultValue={initialData?.language_id ?? ""}
+                        value={formData.language_id}
+                        onChange={(value) =>
+                            setFormData({ ...formData, language_id: value })
+                        }
+                        required
                     />
                 </div>
 
@@ -210,6 +218,15 @@ export default function MovieForm({ mode, initialData, formSubmit }: FormProps) 
                         placeholder="Select date of release"
                         required
                         maxDate={new Date()}
+                    />
+                </div>
+
+                <div className="space-y-2">
+                    <CustomTextarea
+                        label="Synopsis"
+                        placeholder="Enter Synopsis"
+                        value={formData.synopsis}
+                        onChange={(e) => setFormData({ ...formData, synopsis: e.target.value })}
                     />
                 </div>
 

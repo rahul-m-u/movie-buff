@@ -1,5 +1,6 @@
 from .masterdata import RolesSchema, RolesResponseSchema, PaginatedRolesResponseSchema
 from .masterdata import GenreSchema, GenreResponseSchema, PaginatedGenreResponseSchema
+from .masterdata import LanguageSchema, LanguageResponseSchema, PaginatedLanguageResponseSchema
 from .masterdata import ProfileSchema, ProfileResponseSchema, PaginatedProfileResponseSchema
 from .masterdata import ProfileRoleSchema, ProfileRoleResponseSchema, PaginatedProfileRoleResponseSchema
 from .masterdata import MoviesSchema, MoviesResponseSchema, PaginatedMoviesResponseSchema

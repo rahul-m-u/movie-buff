@@ -28,6 +28,16 @@ class Genres(Base):
     movies_genres: Mapped[list["MovieGenres"]] = relationship("MovieGenres", back_populates="genre")
 
 
+class Languages(Base):
+    __tablename__ = "languages"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    name: Mapped[str] = mapped_column(String(100), index=True, nullable=False, unique=True)
+
+    movie_language: Mapped[list["Movies"]] = relationship(
+        "Movies", back_populates="language",
+    )
+
+
 class Profile(Base):
     __tablename__ = "profile"
     id: Mapped[PyUUID] = mapped_column(UUID, primary_key=True, index=True)
@@ -72,15 +82,21 @@ class Movies(Base):
     name: Mapped[str] = mapped_column(String(256), index=True)
     synopsis: Mapped[str] = mapped_column(Text, nullable=False)
 
-    release_date: Mapped[date] = mapped_column(Date, nullable=True, default=None)
+    release_date: Mapped[date| None] = mapped_column(Date, nullable=True, default=None)
 
     poster: Mapped[str | None] = mapped_column(String(260), nullable=True, default=None)
+
+    language_id: Mapped[int | None] = mapped_column(ForeignKey("languages.id"), nullable=True, index=True)
+    language: Mapped["Languages | None"] = relationship(
+        "Languages",
+        back_populates="movie_language"
+    )
 
     movie_roles: Mapped[list["MovieRoles"]] = relationship(
         "MovieRoles", back_populates="movie"
     )
 
-    movie_genres: Mapped[list["MovieRoles"]] = relationship(
+    movie_genres: Mapped[list["MovieGenres"]] = relationship(
         "MovieGenres", back_populates="movie"
     )
 

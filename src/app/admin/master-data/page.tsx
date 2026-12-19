@@ -9,18 +9,21 @@ import {
 
 import Genres from "@/components/master-data/Genres/Genres";
 import Roles from "@/components/master-data/Roles/Roles";
+import Languages from "@/components/master-data/Language/Languages";
 
 export default function MasterData() {
     return (
         <Card className="min-h-screen p-8">
 
-            <Tabs defaultValue="genres" className="w-auto">
+            <Tabs defaultValue="language" className="w-auto">
                 <TabsList className="w-auto">
+                    <TabsTrigger value="language">Language</TabsTrigger>
                     <TabsTrigger value="genres">Genres</TabsTrigger>
                     <TabsTrigger value="roles">Roles</TabsTrigger>
-                    <TabsTrigger value="profile">Profile</TabsTrigger>
-                    <TabsTrigger value="movies">Movies</TabsTrigger>
                 </TabsList>
+                <TabsContent value="language">
+                    <Languages />
+                </TabsContent>
                 <TabsContent value="genres">
                     <Genres />
                 </TabsContent>
